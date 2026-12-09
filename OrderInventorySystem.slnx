@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="OrderInventory.Core/OrderInventory.Core.csproj" />
+  <Project Path="OrderInventory.Desktop/OrderInventory.Desktop.csproj" />
+</Solution>
