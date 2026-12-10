@@ -1,10 +1,12 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Text;
+using CsvHelper;
 
 namespace OrderInventory.Core.Models
 {
-    public class Product
+    [CsvRecord]
+    public partial class Product
     {
         public int Id { get; set; }
         public string Sku { get; set; } = string.Empty;
@@ -14,6 +16,6 @@ namespace OrderInventory.Core.Models
         public decimal SellingPrice { get; set; }
         public int StockQuantity { get; set; }
         public int MinStockLevel { get; set; }
-        public bool IsLowStock => StockQuantity <= MinStockLevel;
+        [CsvIgnore] public bool IsLowStock => StockQuantity <= MinStockLevel;
     }
 }
