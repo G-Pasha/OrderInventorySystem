@@ -24,6 +24,11 @@ namespace OrderInventory.Core.Services
             return _productRepo.GetAll();
         }
 
+        public List<Order> GetAllOrders()
+        {
+            return _orderRepo.GetAll();
+        }
+
         public List<Product> GetLowStockProducts()
         {
             return GetAllProducts()
