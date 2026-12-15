@@ -39,6 +39,9 @@
             tabPage2 = new TabPage();
             dgvOrders = new DataGridView();
             panel2 = new Panel();
+            lblCartTotal = new Label();
+            lstCurrentCart = new ListBox();
+            btnAddToCart = new Button();
             txtCustomerName = new TextBox();
             btnCreateOrder = new Button();
             cmbProducts = new ComboBox();
@@ -62,7 +65,7 @@
             tabControl1.Location = new Point(0, 0);
             tabControl1.Name = "tabControl1";
             tabControl1.SelectedIndex = 0;
-            tabControl1.Size = new Size(800, 450);
+            tabControl1.Size = new Size(834, 511);
             tabControl1.TabIndex = 0;
             // 
             // tabPage1
@@ -71,7 +74,7 @@
             tabPage1.Location = new Point(4, 24);
             tabPage1.Name = "tabPage1";
             tabPage1.Padding = new Padding(3);
-            tabPage1.Size = new Size(792, 422);
+            tabPage1.Size = new Size(826, 483);
             tabPage1.TabIndex = 0;
             tabPage1.Text = "Склад та ціни";
             tabPage1.UseVisualStyleBackColor = true;
@@ -86,21 +89,21 @@
             tableLayoutPanel1.Location = new Point(3, 3);
             tableLayoutPanel1.Name = "tableLayoutPanel1";
             tableLayoutPanel1.RowCount = 2;
-            tableLayoutPanel1.RowStyles.Add(new RowStyle(SizeType.Percent, 15.625F));
-            tableLayoutPanel1.RowStyles.Add(new RowStyle(SizeType.Percent, 84.375F));
-            tableLayoutPanel1.Size = new Size(786, 416);
+            tableLayoutPanel1.RowStyles.Add(new RowStyle(SizeType.Percent, 12.3689728F));
+            tableLayoutPanel1.RowStyles.Add(new RowStyle(SizeType.Percent, 87.63103F));
+            tableLayoutPanel1.Size = new Size(820, 477);
             tableLayoutPanel1.TabIndex = 4;
             // 
             // dgvProducts
             // 
             dgvProducts.AllowUserToAddRows = false;
+            dgvProducts.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             dgvProducts.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dgvProducts.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dgvProducts.Dock = DockStyle.Fill;
-            dgvProducts.Location = new Point(3, 68);
+            dgvProducts.Location = new Point(3, 62);
             dgvProducts.Name = "dgvProducts";
             dgvProducts.ReadOnly = true;
-            dgvProducts.Size = new Size(780, 345);
+            dgvProducts.Size = new Size(814, 412);
             dgvProducts.TabIndex = 3;
             // 
             // panel1
@@ -111,12 +114,12 @@
             panel1.Dock = DockStyle.Fill;
             panel1.Location = new Point(3, 3);
             panel1.Name = "panel1";
-            panel1.Size = new Size(780, 59);
+            panel1.Size = new Size(814, 53);
             panel1.TabIndex = 4;
             // 
             // btnExportSupplierOrder
             // 
-            btnExportSupplierOrder.Location = new Point(14, 14);
+            btnExportSupplierOrder.Location = new Point(14, 9);
             btnExportSupplierOrder.Name = "btnExportSupplierOrder";
             btnExportSupplierOrder.Size = new Size(172, 34);
             btnExportSupplierOrder.TabIndex = 2;
@@ -126,7 +129,7 @@
             // 
             // btnImportPrice
             // 
-            btnImportPrice.Location = new Point(326, 14);
+            btnImportPrice.Location = new Point(326, 9);
             btnImportPrice.Name = "btnImportPrice";
             btnImportPrice.Size = new Size(159, 34);
             btnImportPrice.TabIndex = 0;
@@ -137,7 +140,7 @@
             // chkLowStockOnly
             // 
             chkLowStockOnly.AutoSize = true;
-            chkLowStockOnly.Location = new Point(203, 23);
+            chkLowStockOnly.Location = new Point(203, 18);
             chkLowStockOnly.Name = "chkLowStockOnly";
             chkLowStockOnly.Size = new Size(104, 19);
             chkLowStockOnly.TabIndex = 1;
@@ -152,7 +155,7 @@
             tabPage2.Location = new Point(4, 24);
             tabPage2.Name = "tabPage2";
             tabPage2.Padding = new Padding(3);
-            tabPage2.Size = new Size(792, 422);
+            tabPage2.Size = new Size(826, 483);
             tabPage2.TabIndex = 1;
             tabPage2.Text = "Оформлення замовлення";
             tabPage2.UseVisualStyleBackColor = true;
@@ -160,26 +163,58 @@
             // dgvOrders
             // 
             dgvOrders.AllowUserToAddRows = false;
+            dgvOrders.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             dgvOrders.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dgvOrders.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dgvOrders.Dock = DockStyle.Fill;
-            dgvOrders.Location = new Point(3, 61);
+            dgvOrders.Location = new Point(3, 139);
             dgvOrders.Name = "dgvOrders";
             dgvOrders.ReadOnly = true;
-            dgvOrders.Size = new Size(786, 358);
+            dgvOrders.Size = new Size(820, 341);
             dgvOrders.TabIndex = 5;
             // 
             // panel2
             // 
+            panel2.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+            panel2.Controls.Add(lblCartTotal);
+            panel2.Controls.Add(lstCurrentCart);
+            panel2.Controls.Add(btnAddToCart);
             panel2.Controls.Add(txtCustomerName);
             panel2.Controls.Add(btnCreateOrder);
             panel2.Controls.Add(cmbProducts);
             panel2.Controls.Add(numQuantity);
-            panel2.Dock = DockStyle.Top;
             panel2.Location = new Point(3, 3);
             panel2.Name = "panel2";
-            panel2.Size = new Size(786, 58);
+            panel2.Size = new Size(820, 130);
             panel2.TabIndex = 4;
+            // 
+            // lblCartTotal
+            // 
+            lblCartTotal.AutoSize = true;
+            lblCartTotal.Location = new Point(14, 115);
+            lblCartTotal.Name = "lblCartTotal";
+            lblCartTotal.Size = new Size(352, 15);
+            lblCartTotal.TabIndex = 6;
+            lblCartTotal.Text = "Разом: 0 грн (Подвійний клік по позиції — видалити з кошика)";
+            // 
+            // lstCurrentCart
+            // 
+            lstCurrentCart.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            lstCurrentCart.FormattingEnabled = true;
+            lstCurrentCart.Location = new Point(14, 48);
+            lstCurrentCart.Name = "lstCurrentCart";
+            lstCurrentCart.Size = new Size(420, 64);
+            lstCurrentCart.TabIndex = 5;
+            lstCurrentCart.DoubleClick += lstCurrentCart_DoubleClick;
+            // 
+            // btnAddToCart
+            // 
+            btnAddToCart.Location = new Point(709, 7);
+            btnAddToCart.Name = "btnAddToCart";
+            btnAddToCart.Size = new Size(98, 42);
+            btnAddToCart.TabIndex = 4;
+            btnAddToCart.Text = "Додати в кошик";
+            btnAddToCart.UseVisualStyleBackColor = true;
+            btnAddToCart.Click += btnAddToCart_Click;
             // 
             // txtCustomerName
             // 
@@ -191,9 +226,9 @@
             // 
             // btnCreateOrder
             // 
-            btnCreateOrder.Location = new Point(538, 8);
+            btnCreateOrder.Location = new Point(589, 7);
             btnCreateOrder.Name = "btnCreateOrder";
-            btnCreateOrder.Size = new Size(132, 42);
+            btnCreateOrder.Size = new Size(98, 42);
             btnCreateOrder.TabIndex = 3;
             btnCreateOrder.Text = "Оформити замовлення";
             btnCreateOrder.UseVisualStyleBackColor = true;
@@ -201,20 +236,21 @@
             // 
             // cmbProducts
             // 
-            cmbProducts.DropDownStyle = ComboBoxStyle.DropDownList;
+            cmbProducts.AutoCompleteMode = AutoCompleteMode.SuggestAppend;
+            cmbProducts.AutoCompleteSource = AutoCompleteSource.ListItems;
             cmbProducts.FormattingEnabled = true;
-            cmbProducts.Location = new Point(225, 18);
+            cmbProducts.Location = new Point(213, 18);
             cmbProducts.Name = "cmbProducts";
-            cmbProducts.Size = new Size(121, 23);
+            cmbProducts.Size = new Size(298, 23);
             cmbProducts.TabIndex = 1;
             // 
             // numQuantity
             // 
-            numQuantity.Location = new Point(392, 18);
+            numQuantity.Location = new Point(526, 18);
             numQuantity.Maximum = new decimal(new int[] { 1000, 0, 0, 0 });
             numQuantity.Minimum = new decimal(new int[] { 1, 0, 0, 0 });
             numQuantity.Name = "numQuantity";
-            numQuantity.Size = new Size(120, 23);
+            numQuantity.Size = new Size(47, 23);
             numQuantity.TabIndex = 2;
             numQuantity.Value = new decimal(new int[] { 1, 0, 0, 0 });
             // 
@@ -222,8 +258,9 @@
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(800, 450);
+            ClientSize = new Size(834, 511);
             Controls.Add(tabControl1);
+            MinimumSize = new Size(850, 550);
             Name = "Form1";
             Text = "Form1";
             tabControl1.ResumeLayout(false);
@@ -257,5 +294,8 @@
         private ComboBox cmbProducts;
         private NumericUpDown numQuantity;
         private DataGridView dgvOrders;
+        private Button btnAddToCart;
+        private Label lblCartTotal;
+        private ListBox lstCurrentCart;
     }
 }

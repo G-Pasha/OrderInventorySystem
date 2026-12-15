@@ -79,9 +79,15 @@ namespace OrderInventory.Core.Services
                 string sku = parts[0].Trim();
                 string name = parts[1].Trim();
                 string category = parts[2].Trim();
-                decimal purchasePrice = decimal.Parse(parts[3], System.Globalization.CultureInfo.InvariantCulture);
-                decimal sellingPrice = decimal.Parse(parts[4], System.Globalization.CultureInfo.InvariantCulture);
-                int quantity = int.Parse(parts[5]);
+                string rawPurchase = parts[3].Trim().Replace(',', '.');
+                string rawSelling = parts[4].Trim().Replace(',', '.');
+
+                if (!decimal.TryParse(rawPurchase, System.Globalization.NumberStyles.Any, System.Globalization.CultureInfo.InvariantCulture, out decimal purchasePrice) ||
+                    !decimal.TryParse(rawSelling, System.Globalization.NumberStyles.Any, System.Globalization.CultureInfo.InvariantCulture, out decimal sellingPrice) ||
+                    !int.TryParse(parts[5].Trim(), out int quantity))
+                {
+                    continue;
+                }
 
                 var existingProduct = _productRepo.GetAll().FirstOrDefault(p => p.Sku == sku);
 
